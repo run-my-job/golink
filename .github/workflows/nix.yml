@@ -1,25 +1,19 @@
 name: Nix build
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   build:
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v3
         with:
           fetch-depth: 2
 
-      - uses: DeterminateSystems/nix-installer-action@aacc1657a206483a9d7037b91370e00407cf3ec5
+      - uses: 
+          DeterminateSystems/nix-installer-action@aacc1657a206483a9d7037b91370e00407cf3ec5
         with:
           determinate: true
 
